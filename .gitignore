@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+grc_compliance.db
+uploads/*
+!uploads/.gitkeep
+reports/*
+!reports/.gitkeep
+.streamlit/secrets.toml
+.DS_Store
