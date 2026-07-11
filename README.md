@@ -165,18 +165,19 @@ grc-compliance-system/
 ├── utils.py                    # Scoring, CSV export, file validation, notifications
 ├── seed_data.py                # Populates demo/sample data
 ├── pages/
-│   ├── 1_📊_Dashboard.py
-│   ├── 2_✅_Compliance_Checklist.py
-│   ├── 3_⚠️_Risk_Register.py
-│   ├── 4_📁_Evidence_Management.py
-│   ├── 5_🔍_Audit_Management.py
-│   ├── 6_📈_Gap_Analysis.py
-│   ├── 7_🎯_Compliance_Score.py
-│   ├── 8_📄_Reports.py
-│   ├── 9_🔎_Search.py
-│   └── 10_🔔_Notifications.py
+│   ├── 1_Dashboard.py
+│   ├── 2_Compliance_Checklist.py
+│   ├── 3_Risk_Register.py
+│   ├── 4_Evidence_Management.py
+│   ├── 5_Audit_Management.py
+│   ├── 6_Gap_Analysis.py
+│   ├── 7_Compliance_Score.py
+│   ├── 8_Reports.py
+│   ├── 9_Search.py
+│   └── 10_Notifications.py
 ├── components/
 │   ├── sidebar.py
+│   ├── theme.py
 │   ├── charts.py
 │   └── metrics_cards.py
 ├── sql/
@@ -192,29 +193,48 @@ grc-compliance-system/
 
 ## 🚀 Installation Guide
 
-### 1. Clone the repository
+> ⚠️ **Before you start:** unzip the project first, then make sure your
+> terminal is open **inside the folder that directly contains `app.py`**
+> (not a parent folder, not a zip file). Run `dir` (Windows) or `ls`
+> (Mac/Linux) at any point to confirm — you should see `app.py`,
+> `requirements.txt`, and `seed_data.py` listed.
+
+### 1. Open a terminal in the project folder
 ```bash
-git clone https://github.com/<your-username>/grc-compliance-system.git
-cd grc-compliance-system
+cd path/to/grc-compliance-system
 ```
 
 ### 2. Create a virtual environment
-```bash
+
+**Windows (PowerShell):**
+```powershell
 python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
+venv\Scripts\Activate.ps1
 ```
+If PowerShell blocks the activation script with an "execution policy" error, run this once, then try activating again:
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+**Mac / Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Once active, your prompt will show `(venv)` at the start of the line. **Every dependency and command below must be run with this venv active** — if you close and reopen your terminal, re-activate it before continuing.
 
 ### 3. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
+> If `psycopg2-binary` fails to install (common on very new Python versions like 3.13+), open `requirements.txt` and delete that line, then re-run the command. This project runs fine on SQLite without it — `psycopg2` is only needed for the optional PostgreSQL deployment option below.
 
 ### 4. Initialize and seed the database
 ```bash
 python seed_data.py
 ```
-This creates `grc_compliance.db` (SQLite) and loads demo users, frameworks,
-controls, risks, and audits.
+This creates a local SQLite database file and loads demo users, frameworks, controls, risks, and audits.
 
 ### 5. Run the application
 ```bash
@@ -230,6 +250,20 @@ Then open the URL shown in the terminal (typically `http://localhost:8501`).
 | Employee | `employee` | `Employee@123` |
 
 > ⚠️ Change these credentials before any real-world or public deployment.
+
+---
+
+## 🛠️ Troubleshooting
+
+| Error | Cause | Fix |
+|---|---|---|
+| `Could not open requirements file` / `can't open file 'app.py'` | Your terminal isn't inside the project folder | Run `dir`/`ls`, then `cd` into the folder that directly contains `app.py` |
+| `streamlit is not recognized` / `command not found` | Virtual environment isn't active in this terminal session | Re-run the activation command from Step 2 (needed every time you open a new terminal) |
+| `venv\Scripts\Activate.ps1 could not be loaded` | No `venv` folder exists yet in the current directory, or it was created elsewhere | Run `python -m venv venv` from inside the project folder first |
+| `running scripts is disabled on this system` | PowerShell's execution policy blocks the activation script | Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once |
+| `Invalid username or password` on login | Database wasn't seeded | Run `python seed_data.py` before starting the app |
+| Sidebar text looks garbled/corrupted | A zip tool mangled non-ASCII characters during extraction | Not an issue in this version — page filenames no longer use emoji. If it recurs, extract with `Expand-Archive` (PowerShell) or 7-Zip instead of the default Windows extractor |
+| `psycopg2-binary` fails during `pip install` | No prebuilt wheel for your Python version | Remove that line from `requirements.txt` — it's optional (only needed for PostgreSQL) |
 
 ---
 
